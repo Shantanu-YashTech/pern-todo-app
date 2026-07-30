@@ -1,0 +1,15 @@
+import axios from 'axios'
+
+const api = axios.create(
+    {baseURL:"http://localhost:5000"}
+)
+
+export const getTodos = async()=>{
+    const result = await api.get("/todo")
+    return result.data
+}
+
+export const createTodo = async(todoData)=>{
+    const result =await api.post("/todo",todoData)
+    return result.data
+}
