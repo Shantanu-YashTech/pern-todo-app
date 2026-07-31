@@ -1,29 +1,50 @@
-import React from 'react'
-import TodoForm from '../components/TodoForm'
-import TodoList from '../components/TodoList'
-import { useState } from 'react'
-import { useEffect } from 'react'
-import { getTodos } from '../services/todoService'
+import React, { useEffect, useState } from "react";
+import useTodo from "../hooks/useTodo";
 
 function Home() {
-     const [input,setInput] = useState("")
-     const [todos,setTodos] = useState([])
+    const { todos, fetchTodos, addTodo } = useTodo();
+    const [input, setInput] = useState("");
 
-     const fetchTodos = async ()=>{
-        const data = await getTodos()
-        console.log(data)
-        setTodos(data)
-     }
+    useEffect(() => {
+        fetchTodos();
+    }, []);
 
-     useEffect(()=>{
-        fetchTodos()
-     },[])
-  return (
-    <div>
-        <TodoForm input={input} setInput={setInput}/>
-        <TodoList todos={todos}/>
-    </div>
-  )
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        const title = input.trim();
+
+        if (!title) return;
+
+        try {
+            await addTodo({ title });
+            setInput("");
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    return (
+        <div>
+            <form onSubmit={handleSubmit}>
+                <input
+                    type="text"
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    placeholder="Enter a todo"
+                />
+                <button type="submit">Add Todo</button>
+            </form>
+
+            <ul>
+                {todos.map((todo) => (
+                    <li key={todo.id}>
+                        <p>{todo.title}</p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
 }
 
-export default Home
+export default Home;

@@ -8,10 +8,7 @@ export const createTodo = async (req, res) => {
         }
         const newTodo = await pool.query("INSERT INTO todos(title) VALUES($1) RETURNING *", [title])
 
-        res.status(201).json({
-            message: "Todo created successfully",
-            todo: newTodo.rows[0]
-        });
+        res.status(201).json(newTodo.rows[0]);
     } catch (error) {
         res.status(500).json({ error: error.message })
     }
