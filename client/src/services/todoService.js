@@ -13,3 +13,13 @@ export const createTodo = async(todoData)=>{
     const result =await api.post("/todo",todoData)
     return result.data
 }
+
+export const removeTodo = async(id)=>{
+   const result= await api.delete(`/todo/${id}`)
+   return result.data
+}
+
+export const updateTodoApi = async(id,todoData)=>{
+    const result = await api.put(`/todo/${id}`,todoData)
+    return result.data
+}

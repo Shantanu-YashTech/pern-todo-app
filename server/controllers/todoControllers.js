@@ -56,10 +56,7 @@ export const updateTodo = async (req,res)=>{
             });
         }
 
-        res.status(200).json({
-            message: "Todo updated successfully",
-            todo: result.rows[0]
-        });
+        res.status(200).json(result.rows[0]);
 
     } catch (error) {
         res.status(500).json({ error: error.message })
